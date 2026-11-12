@@ -46,6 +46,9 @@ ai/
 |   ├── reports.py
 |   ├── results.py
 |   └── settings.py
+├── esp32/
+|   ├── esp32_integracao.py
+|   └── teste_esp32.py
 ├── treinamento/
 |   ├── organize.py
 |   └── train.py
@@ -90,22 +93,20 @@ O `uv sync` cria o ambiente virtual `.venv` e instala as versões fixadas em `uv
 
 ### 2. Obter e preparar o dataset
 
-O repositório não inclui o dataset. Obtenha as imagens e anotações usadas pela equipe e coloque-as em `treinamento/dataset`, com esta estrutura:
+O repositório não inclui o dataset. Obtenha as imagens e anotações usadas pela equipe e coloque-as em `/dataset` na raiz do projeto `ai`, se o dataset não estiver com essa infraestrutura:
 
 ```text
-treinamento/dataset/
-├── train/
-│   ├── images/
-│   └── labels/
-├── val/
-│   ├── images/
-│   └── labels/
-└── test/
-    ├── images/
-    └── labels/
+dataset\
+├── test\
+|   ├── madura\
+|   └── nao_madura\
+├── train\
+|   ├── madura\
+|   └── nao_madura\
+└── val\
+    ├── madura\
+    └── nao_madura\
 ```
-
-As anotações devem estar no formato YOLO usado pelo projeto: classe `0` corresponde a `nao_madura`, classe `2` corresponde a `madura`; a classe `1` é ignorada. Os nomes-base do arquivo `.txt` e da imagem correspondente devem ser iguais.
 
 Converta as imagens anotadas para as pastas de classes que o treinamento espera:
 
@@ -114,6 +115,8 @@ uv run python treinamento/organize.py
 ```
 
 Esse comando cria `madura/` e `nao_madura/` dentro de cada divisão. Se o dataset já estiver nesse formato, pule a conversão e confirme que existem imagens nas duas pastas em `train`, `val` e `test`. O treinamento usa lotes de 32 imagens; mantenha pelo menos 32 imagens em `train` e em `val`.
+
+As anotações devem estar no formato YOLO usado pelo projeto: classe `0` corresponde a `nao_madura`, classe `2` corresponde a `madura`; a classe `1` é ignorada. Os nomes-base do arquivo `.txt` e da imagem correspondente devem ser iguais.
 
 ### 3. Gerar ou instalar o modelo Keras
 
